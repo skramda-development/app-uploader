@@ -1,0 +1,22 @@
+{
+  "name": "app-uploader",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "ncc build src/index.ts -o dist --minify --license licenses.txt",
+    "check": "tsc --noEmit",
+    "test": "node --test test.mjs"
+  },
+  "engines": { "node": ">=24" },
+  "dependencies": {
+    "@actions/core": "^3.0.0",
+    "@actions/exec": "^3.0.0",
+    "yaml": "^2.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@vercel/ncc": "^0.44.0",
+    "typescript": "^5.9.0"
+  }
+}

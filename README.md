@@ -1,4 +1,4 @@
-# skramda-uploader
+# app-uploader
 
 GitHub Action that builds the images in `skramda.yaml` and uploads a new version to skramda.dev. Uploading prepares a version; deployment is selected separately in the skramda.dev dashboard.
 
@@ -26,4 +26,6 @@ jobs:
           token: ${{ secrets.SKRAMDA_TOKEN }}
 ```
 
-The action requires Docker Buildx, `jq`, `curl`, and `bash` on the runner. Its upload script is included in this repository, so a tagged version runs the same script until the project changes its action reference. The `token` input is passed only as an environment variable to the upload step.
+The action requires Docker Buildx and `curl` on the runner. GitHub runs the compiled `dist/index.js`; `src/index.ts` contains the source. It calls the skramda.dev API to create a version, builds and uploads the images, then marks the version ready. When the registry is unavailable, it uploads a compressed image archive to older servers.
+
+For action development, run `npm ci`, `npm run check`, `npm run build`, and `npm test`. Commit the generated `dist/` files with source changes.

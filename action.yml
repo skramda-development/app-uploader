@@ -5,15 +5,5 @@ inputs:
     description: Project deployment token
     required: true
 runs:
-  using: composite
-  steps:
-    - uses: crazy-max/ghaction-github-runtime@v3
-    - shell: bash
-      env:
-        SKRAMDA_TOKEN: ${{ inputs.token }}
-      run: |
-        set -euo pipefail
-        builder="skramda-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-        docker buildx create --name "$builder" --driver docker-container --use
-        trap 'docker buildx rm "$builder" >/dev/null 2>&1 || true' EXIT
-        bash "$GITHUB_ACTION_PATH/upload-version.sh"
+  using: node24
+  main: dist/index.js
