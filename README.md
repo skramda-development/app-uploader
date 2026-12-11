@@ -10,6 +10,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      commit_sha:
+        description: Commit SHA to re-upload an expired version
+        required: false
 permissions:
   contents: read
 concurrency:
@@ -21,12 +25,16 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - uses: skramda-development/app-uploader@v1
+        with:
+          ref: ${{ inputs.commit_sha || github.sha }}
+      - uses: skramda-development/app-uploader@v2
         with:
           skramda_token: ${{ secrets.SKRAMDA_TOKEN }}
 ```
 
-The action requires Docker Buildx and `curl` on the runner. GitHub runs the compiled `dist/index.js`; `src/index.ts` contains the source. It calls the skramda.dev API to create a version, builds and uploads the images, then marks the version ready. When the registry is unavailable, it uploads a compressed image archive to older servers.
+The action requires Docker Buildx on the runner. GitHub runs the compiled `dist/index.js`; `src/index.ts` contains the source. It creates a version through the skramda.dev API, builds and pushes the images with Docker Bake, then completes the upload. A failed build is reported to the version so its reason appears in the dashboard. The registry must be available.
+
+To re-upload an expired version, re-run its GitHub workflow within 30 days. For older versions, run the workflow manually and enter the original commit SHA in `commit_sha`. The action identifies the commit from the checked-out source.
 
 For action development, run `npm ci`, `npm run check`, and `npm run build`. Commit the generated `dist/` files with source changes.
 

@@ -1,8 +1,8 @@
 name: Upload to skramda.dev
 description: Build, push and upload your app to skramda.dev
-author: skramda-development
+author: skramda
 branding:
-  color: orange
+  color: gray-dark
   icon: server
 inputs:
   skramda_token:
