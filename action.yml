@@ -1,9 +1,32 @@
 name: Upload to skramda.dev
-description: Build and upload a project version to skramda.dev
+description: Build, push and upload your app to skramda.dev
+author: skramda-development
+branding:
+  color: orange
+  icon: server
 inputs:
-  token:
+  skramda_token:
     description: Project deployment token
     required: true
+  api_url:
+    description: skramda.dev deployment API base URL
+    required: false
+    default: https://skramda.dev/api/deploy/v1
+  config_path:
+    description: Path to the deployment manifest
+    required: false
+    default: skramda.yaml
+  debug:
+    description: Log upload API requests and responses
+    required: false
+    default: 'false'
+outputs:
+  upload_id:
+    description: Identifier of the created version
+  images:
+    description: JSON array of built image references
+  deployable:
+    description: Whether the uploaded version is ready to deploy
 runs:
   using: node24
   main: dist/index.js
